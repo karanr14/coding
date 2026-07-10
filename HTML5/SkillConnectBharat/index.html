@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <title>SkillConnect Bharat</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@500;700&display=swap">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    /* THEME VARIABLES */
+    :root{
+      --bg-gradient-light: linear-gradient(135deg, #f5f5dc 0%, #e8dcc4 100%);
+      --bg-gradient-dark: linear-gradient(135deg, #0f1720 0%, #111827 100%);
+      --header-grad-light: linear-gradient(100deg, #479c43 70%, #91e37d 100%);
+      --header-grad-dark: linear-gradient(100deg, #164e3f 35%, #0f3b2a 100%);
+      --text-light: #163c12;
+      --text-dark: #e6eef0;
+      --card-light: #f3fefb;
+      --card-dark: #1f2933;
+      --muted-light: #fffbe8;
+      --muted-dark: #111827;
+      --accent-light: #55b942;
+      --accent-dark: #6ee7b7;
+      --glass-light: rgba(255,255,255,0.6);
+      --glass-dark: rgba(0,0,0,0.45);
+      --shadow-light: 0 9px 52px -12px #4bae34;
+      --shadow-dark: 0 9px 52px -12px rgba(0,0,0,0.6);
+    }
+
+    /* base theme applied via data-theme attr on <html> */
+    html[data-theme="light"] { --bg-main: var(--bg-gradient-light); --text-primary: var(--text-light); --card-bg: var(--card-light); --nav-bg: var(--muted-light); --header-bg-grad: var(--header-grad-light); --shadow-var: var(--shadow-light); --glass: var(--glass-light); }
+    html[data-theme="dark"]  { --bg-main: var(--bg-gradient-dark); --text-primary: var(--text-dark); --card-bg: var(--card-dark); --nav-bg: var(--muted-dark); --header-bg-grad: var(--header-grad-dark); --shadow-var: var(--shadow-dark); --glass: var(--glass-dark); }
+
+    /* GLOBAL */
+    body {margin:0;font-family:'Montserrat','Roboto',sans-serif;
+      background:var(--bg-main);
+      color:var(--text-primary);
+      min-height:100vh;padding-bottom:40px;position:relative;
+      transition:background .28s ease,color .28s ease;
+    }
+    .header {position:relative;background: var(--header-bg-grad);
+      color: var(--text-primary); text-align: center;border-bottom-left-radius:60px;border-bottom-right-radius:60px;
+      box-shadow:var(--shadow-var);padding: 70px 12px 65px 12px;min-height:250px;overflow:hidden;}
+    .header .skills-icon {font-size:3em;margin-bottom:16px;animation:bounce 1.6s infinite alternate;display:inline-block;}
+    @keyframes bounce {0%{transform:translateY(0);}100%{transform:translateY(-15px);}}
+    .header-bg {position:absolute;bottom:0;left:0;width:100%;height:100%;opacity:0.19;z-index:0;
+      background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80');
+      background-size:cover;background-position:center;filter:var(--glass);}
+    .title-main {font-size:3em;font-weight:700;letter-spacing:.06em;margin:0 0 12px 0;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,0.25);position:relative;z-index:2;}
+    .subtitle {font-size:1.5em;margin:4px 0 9px 0;letter-spacing:.02em;position:relative;z-index:2;color:rgba(255,255,255,0.95)}
+    .lang-bar {background:rgba(255,255,255,0.06);display:flex;justify-content:center;align-items:center;
+      padding:12px;border-radius:11px;box-shadow:0 1.5px 10px rgba(0,0,0,0.12);margin-top:-30px;gap:13px;
+      max-width:380px;margin-left:auto;margin-right:auto;position:relative;z-index:2;}
+    .lang-select {font-size:1.12em;padding:7px 13px;border-radius:8px;border:1.5px solid var(--accent-light);
+      background:linear-gradient(90deg,#f1fbeb 80%,#adefa5 100%);
+      font-family:'Montserrat',sans-serif;cursor:pointer;margin-left:6px;}
+    .app-header-row {display:flex;justify-content:center;align-items:center;gap:20px;max-width:680px;margin:0 auto 22px auto;}
+    .main-app {padding-top:50px;padding-bottom:60px;}
+    .navbar {display:flex;justify-content:center;gap:22px;margin-bottom:40px;
+      background:var(--nav-bg); padding:18px; border-radius:30px; box-shadow: 0 1px 10px rgba(0,0,0,0.08);
+      max-width:550px; margin-left:auto; margin-right:auto;}
+    .nav-btn {font-size:1.22em; font-weight:700;
+      color:var(--accent-light); background:var(--card-bg); border:none; border-radius:15px;
+      box-shadow:0 2px 16px rgba(0,0,0,0.04);
+      padding:11px 26px;transition:.18s;cursor:pointer;outline:none;}
+    .nav-btn.active, .nav-btn:hover {background:var(--accent-light);color:#fff;box-shadow:0 4px 24px rgba(0,0,0,0.08);}
+    .welcome-title {font-size:1.52em;font-weight:700;letter-spacing:.03em;margin-bottom:35px;color:var(--text-primary);text-align:center;}
+    .choice-row {display:flex;gap:48px;justify-content:center;margin-top:20px;flex-wrap:wrap;}
+    .choice-card {display:flex;flex-direction:column;align-items:center;
+      background:var(--card-bg);padding:21px 17px; border-radius:22px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.06);transition:.18s;font-weight:700;}
+    .choice-btn {background:#37b358;color:#fff;font-weight:700;border:none;
+      border-radius:14px;font-size:1.09em;padding:10px 23px;margin-top:20px;
+      cursor:pointer;box-shadow:0 2px 9px rgba(0,0,0,0.06);transition:background .18s;}
+    .choice-btn:hover {background:#4ce86d;}
+    .choice-icon {font-size:2.2em;box-shadow:0 4px 12px rgba(0,0,0,0.06);border-radius:24px;
+      margin-bottom:7px;margin-top:2px;background:transparent;padding:9px 13px;}
+    .fade {animation:fade-in .8s;}
+    @keyframes fade-in {0%{opacity:0;transform:translateY(23px);}100%{opacity:1;transform:translateY(0);}}
+    .card-board {background:var(--card-bg);box-shadow:0 2px 14px rgba(0,0,0,0.06);border-radius:19px;
+      padding:45px 20px;margin:40px auto 0 auto;max-width:720px;}
+    .board-title {font-size:1.4em;font-weight:700;text-align:center;margin-bottom:14px;color:var(--accent-light);}
+    .skill-entry {display:flex;align-items:center;justify-content:flex-start;gap:21px;
+      padding:13px 5px 15px 5px; margin:18px 0; border-radius:14px;
+      background:var(--muted-light); box-shadow:0 0.8px 7px rgba(0,0,0,0.04);animation:fade-in .7s;}
+    .skill-icn {font-size:2.1em;margin-right:9px;}
+    .board-skill {font-size:1.13em;font-weight:700;
+      background:#a5efac; color:#176211;padding:4px 16px;border-radius:14px;
+      margin-right:9px;box-shadow:0 1px 4px rgba(0,0,0,0.04);}
+    .contact-info {color:rgba(0,0,0,0.6);font-size:0.97em;}
+    .entry-type {font-weight:600; margin-left:17px; padding:4px 12px; border-radius:10px;font-size:0.98em;
+      border: none;letter-spacing:.01em;background:#f4fced;}
+    .entry-offer {color:#3db334;background:#e8fbe6;}
+    .entry-help  {color:#d41616;background:#ffecec;}
+    .no-entry {opacity:.9;font-size:1.07em;text-align:center;padding:16px;}
+    .regform {max-width:370px;margin:40px auto;padding-bottom:40px;}
+    .regform input, .regform select {
+      width:95%;margin-bottom:17px;
+      padding:12px 13px;font-size:1.09em;border-radius:8px;border:1px solid #c5fab0;outline:none;
+      background:var(--card-bg);
+    }
+    .regform select {background:#f5ffe6;}
+    .regform-btn {
+      background:#6cbb63;color:#fff;
+      padding:10px 19px;border-radius:9px;font-weight:700;font-size:1.07em;
+      border:none;margin-top:8px;cursor:pointer;box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition:.17s;
+    }
+    .regform-btn:hover {background:#94f091;}
+    .profile-card {
+      background:var(--card-bg); padding:15px 0; border-radius:16px; margin:25px 0;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.06);font-size:1.1em;text-align:center;
+    }
+    .login-container {
+      background:var(--card-bg);
+      box-shadow:0 8px 32px 0 rgba(31,38,135, 0.06), 0 1.5px 10px rgba(0,0,0,0.04);
+      border-radius:25px;
+      padding: 46px 35px 35px 35px;
+      width:350px;
+      text-align:center;
+      margin:80px auto 60px auto;
+      position:relative;
+      z-index:1;
+    }
+    .login-logo {width:65px;margin-bottom:10px;}
+    .login-title {font-size:2.08em;font-weight:700;color:var(--accent-light);margin-top:0;margin-bottom:15px;}
+    .login-field {margin-bottom:14px;}
+    .login-input {width:92%;padding:13px 12px;margin:2px 0 6px 0;border-radius:8px;
+      border:1px solid #8ae063;font-size:1.04em;background:var(--card-bg);}
+    .login-btn {
+      background:#3ca84a;
+      color: white;
+      padding: 13px;
+      width: 99%;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.14em;
+      font-weight:700;
+      cursor: pointer;margin-top:17px;margin-bottom:0;
+      box-shadow:0 1.5px 9px rgba(0,0,0,0.06);
+      transition:0.22s;
+    }
+    .login-btn:hover {background:#185a11;}
+    .login-lang {margin:9px 0 0 0;padding:12px;border-radius:8px;width:99%;}
+    /* small screens */
+    @media (max-width:640px){
+      .choice-row{gap:18px}
+      .title-main{font-size:2.1rem}
+      .header{padding:48px 12px 46px 12px}
+      .login-container{width:92%}
+    }
+
+    /* DARK overrides for minor elements that used explicit light colors */
+    html[data-theme="dark"] .board-skill { background:#22543d; color:#dffcf0; }
+    html[data-theme="dark"] .skill-entry { background: rgba(255,255,255,0.02); }
+    html[data-theme="dark"] .contact-info { color:rgba(255,255,255,0.75); }
+    html[data-theme="dark"] .entry-offer { color:#b7f5cf; background: rgba(34,84,61,0.12); }
+    html[data-theme="dark"] .entry-help { color:#ffd6d6; background: rgba(211,65,65,0.08); }
+
+    /* Floating dark toggle */
+    .dark-toggle {
+      position:fixed;top:18px;right:18px;z-index:9999;
+      display:inline-flex;align-items:center;justify-content:center;
+      width:44px;height:44px;border-radius:10px;
+      background:rgba(255,255,255,0.12);backdrop-filter: blur(6px);
+      box-shadow:0 6px 18px rgba(0,0,0,0.12);cursor:pointer;
+      transition:transform .15s,background .18s;
+      font-size:18px;
+    }
+    .dark-toggle:active{transform:scale(.98)}
+    html[data-theme="dark"] .dark-toggle{ background: rgba(0,0,0,0.36); color: #fff; }
+
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="skills-icon">🌾</span>
+    <div class="title-main">SkillConnect Bharat</div>
+    <div class="subtitle">Connecting Skills &amp; Needs Across India</div>
+    <div class="header-bg" aria-hidden="true"></div>
+  </div>
+
+  <div class="main-app" id="app"></div>
+
+  <!-- Floating Dark Mode Toggle (system-following with manual override) -->
+  <button class="dark-toggle" id="darkToggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌓</button>
+
+<script>
+/* -- Existing app code (kept intact) -- */
+const LANGS = {
+  en:"English",hi:"हिन्दी",ta:"தமிழ்",te:"తెలుగు",bn:"বাংলা",gu:"ગુજરાતી",kn:"ಕನ್ನಡ",ml:"മലയാളം",
+  mr:"मराठी",pa:"ਪੰਜਾਬी",or:"ଓଡ଼ିଆ",as:"অসমীয়া",ur:"اردو",kok:"कोंकणी"
+};
+const TEXTS = {
+  login_title:{en:"SkillConnect Bharat",hi:"ग्राम कौशल बोर्ड",ta:"கிராம தொழில் பலகை",te:"గ్రామ నైపుణ్య బోర్డు",
+    bn:"গ্রাম দক্ষতা বোর্ড",gu:"ગામ કુશળતા બોર્ડ",kn:"ಗ್ರಾಮ ಹುನಾರು ಬೋರ್ಡ್",ml:"ഗ്രാമ കഴിവ് ബോർഡ്",mr:"गाव कौशल्य बोर्ड",pa:"ਪਿੰਡ ਹੁਨਰ ਬੋਰਡ",or:"ଗାଁ ଦକ୍ଷତା ବୋର୍ଡ",as:"গাঁও দক্ষতা বোৰ্ড",ur:"گاؤں مہارت بورڈ",kok:"गांव कौशल्य बोर्ड"},
+  login_user:{en:"Username",hi:"उपयोगकर्ता नाम",ta:"பயனர்பெயர்",te:"వినియోగదారు పేరు",bn:"ব্যবহারকারীর নাম",gu:"વપરાશકર્તા નામ",kn:"ಬಳಕೆದಾರ ಹೆಸರು",ml:"ഉപയോക്തൃ പേര്",mr:"वापरकर्ता नाव",pa:"ਉਪਭੋਗਤਾ ਨਾਮ",or:"ବ୍ୟବହାରକାରୀ ନାମ",as:"ব্যৱাৰকাৰীৰ নাম",ur:"صارف کا نام",kok:"वापरकर्ता नाव"},
+  login_pass:{en:"Password",hi:"पासवर्ड",ta:"கடவுச்சொல்",te:"పాస్‌వర్డ్",bn:"পাসওয়ার্ড",gu:"પાસવર્ડ",kn:"ಪಾಸ್‌ವರ್ಡ್",ml:"പാസ്വേഡ്",mr:"पासवर्ड",pa:"ਪਾਸਵਰਡ",or:"ପାସୱାର୍ଡ",as:"পাছৱৰ্ড",ur:"پاس ورڈ",kok:"पासवर्ड"},
+  login_btn:{en:"Login",hi:"लॉगिन",ta:"உள்நுழை",te:"లాగిన్",bn:"লগইন",gu:"લૉગિન",kn:"ಲಾಗಿನ್",ml:"ലോഗിൻ",mr:"लॉगिन",pa:"ਲੌਗਿਨ",or:"ଲଗଇନ୍",as:"লগইন",ur:"لاگ ان",kok:"लॉगिन"},
+  login_lang:{en:"Choose Language",hi:"भाषा चुनें",ta:"மொழியை தேர்வு செய்க",te:"భాషను ఎంచుకోండి",bn:"ভাষা নির্বাচন করুন",gu:"ભાષા પસંદ કરો",kn:"ಭಾಷೆ ಆಯ್ಕೆ ಮಾಡಿ",ml:"ഭാഷ തിരഞ്ഞെടുക്കുക",mr:"भाषा निवडा",pa:"ਭਾਸ਼ਾ ਚੁਣੋ",or:"ଭାଷା ବାଛନ୍ତୁ",as:"ভাষা নিৰ্বাচন কৰক",ur:"زبان منتخب کریں",kok:"भाषा निवडा"},
+  home:{en:"Home",hi:"होम",ta:"முகப்பு",te:"హోమ్",bn:"হোম",gu:"હોમ",kn:"ಮುಖಪುಟ",ml:"ഹോം",mr:"होम",pa:"ਹੋਮ",or:"ହୋମ୍",as:"হোম",ur:"ہوم",kok:"मुखपृष्ठ"},
+  board:{en:"Village Board",hi:"ग्राम बोर्ड",ta:"கிராம பலகை",te:"గ్రామ బోర్డు",bn:"গ্রাম বোর্ড",gu:"ગામ બોર્ડ",kn:"ಗ್ರಾಮ ಬೋರ್ಡ್",ml:"ഗ്രാമ ബോർഡ്",mr:"गाव बोर्ड",pa:"ਪਿੰਡ ਬੋਰਡ",or:"ଗାଁ ବୋର୍ଡ",as:"গাঁও বোৰ্ড",ur:"گاؤں بورڈ",kok:"गांव बोर्ड"},
+  profile:{en:"Profile",hi:"प्रोफ़ाइल",ta:"சுயவிவரம்",te:"ప్రొఫైల్",bn:"প্রোফাইল",gu:"પ્રોફાઇલ",kn:"ಪ್ರೊಫೈಲ್",ml:"പ്രൊഫൈൽ",mr:"प्रोफाइल",pa:"ਪ੍ਰੋਫ਼ਾਈਲ",or:"ପ୍ରଫାଇଲ୍",as:"প্ৰ'ফাইল",ur:"پروفائل",kok:"प्रोफाइल"},
+  welcome:{en:"Welcome!",hi:"स्वागत है!",ta:"வரவேற்கிறோம்!",te:"స్వాగతం!",bn:"স্বাগতম!",gu:"સ્વાગત છે!",kn:"ಸ್ವಾಗತ!",ml:"സ്വാഗതം!",mr:"स्वागत आहे!",pa:"ਜੀ ਆਇਆ ਨੂੰ!",or:"ସ୍ବାଗତ!",as:"স্বাগতম!",ur:"خوش آمدید!",kok:"स्वागत!"},
+  offer:{en:"Offer Skills",hi:"कौशल देना है",ta:"திறமைகளை வழங்க",te:"నైపుణ్యాలు అందించండి",bn:"দক্ষতা প্রদান করুন",gu:"કૌશલ્ય આપો",kn:"ಕೌಶಲ್ಯ ಒದಗಿಸು",ml:"കൗശലങ്ങൾ നൽകുക",mr:"कौशल्य द्या",pa:"ਕੌਸ਼ਲ ਦਿਓ",or:"ଦକ୍ଷତା ଦିଅ",as:"দক্ষতা দিয়ক",ur:"مہارت فراہم کریں",kok:"कौशल्य द्या"},
+  help:{en:"Need Help",hi:"मदद चाहिए",ta:"உதவி தேவை",te:"సహాయం అవసరం",bn:"সাহায্য দরকার",gu:"મદદ જોઈએ",kn:"ಸಹಾಯ ಬೇಕು",ml:"സഹായം വേണം",mr:"मदत हवी आहे",pa:"ਮੱਦਦ ਚਾਹੀਦੀ",or:"ସହାଯ୍ୟ ଦରକାର",as:"সহায্য প্রয়োজন",ur:"مدد درکار ہے",kok:"मदत लगे"},
+  entry_form:{en:"Enter Your Details",hi:"अपनी जानकारी दर्ज करें",ta:"உங்கள் விவரங்களை உள்ளிடவும்",te:"మీ వివరాలు నమోదు చేయండి",bn:"আপনার তথ্য দিন",gu:"તમારી વિગતો દાખલ करो",kn:"ನಿಮ್ಮ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ",ml:"നിങ്ങളുടെ വിവരങ്ങൾ നൽകുക",mr:"तुमची माहिती भरा",pa:"ਆਪਣੇ ਵੇਰਵੇ ਭਰੋ",or:"ଆପଣଙ୍କର ବିବରଣୀ ପ୍ରବେଶ କରନ୍ତୁ",as:"আপোনাৰ তথ্য দিয়ক",ur:"اپنی تفصیلات درج کریں",kok:"तुमची माहिती भरा"},
+  submit:{en:"Submit",hi:"सबमिट करें",ta:"சமர்ப்பிக்க",te:"సబ్మిట్ చేయండి",bn:"জমা দিন",gu:"સબમિટ કરો",kn:"ಸಲ್ಲಿಸಿ",ml:"സമർപ്പിക്കുക",mr:"सबमिट करा",pa:"ਸਬਮਿਟ",or:"ସମର୍ପଣ",as:"জমা কৰক",ur:"جمع کرائیں",kok:"सबमिट करा"},
+  skill:{en:"Skill",hi:"कौशल",ta:"திறமை",te:"నైపుణ్యం",bn:"দক্ষতা",gu:"કૌશલ્ય",kn:"ಕೌಶಲ್ಯ",ml:"കൗശല്യം",mr:"कौशल्य",pa:"ਕੌਸ਼ਲ",or:"ଦକ୍ଷତା",as:"দক্ষতা",ur:"مہارت",kok:"कौशल्य"},
+  name:{en:"Name",hi:"नाम",ta:"பெயர்",te:"పేరు",bn:"নাম",gu:"નામ",kn:"ಹೆಸರು",ml:"പേര്",mr:"नाव",pa:"ਨਾਂ",or:"ନାମ",as:"নাম",ur:"نام",kok:"नाव"},
+  contact:{en:"Contact",hi:"संपर्क",ta:"தொடர்பு",te:"సంప్రదించండి",bn:"যোগাযোগ",gu:"સંપર્ક",kn:"ಸಂಪರ್ಕಿಸಿ",ml:"ബന്ധപ്പെടുക",mr:"संपर्क",pa:"ਸੰਪਰਕ",or:"ଯୋଗାଯୋଗ",as:"যোগাযোগ",ur:"رابطہ",kok:"संपर्क"},
+  select_skill:{en:"Select Skill",hi:"कौशल चुनें",ta:"திறமை தேர்வு",te:"నైపుణ్యం ఎంచుకోండి",bn:"দক্ষতা নির্বাচন করুন",gu:"કૌશલ્ય પસંદ કરો",kn:"ಕೌಶಲ್ಯ ಆಯ್ಕೆ ಮಾಡಿ",ml:"കൗശല്യം തിരഞ്ഞെടുക്കുക",mr:"कौशल्य निवडा",pa:"ਕੌਸ਼ਲ ਚੁਣੋ",or:"ଦକ୍ଷତା ବାଛ",as:"দক্ষতা নিৰ্বাচন কৰক",ur:"مہارت منتخب کریں",kok:"कौशल्य निवडा"},
+  board_title:{en:"Village Skill Board Entries",hi:"ग्राम कौशल बोर्ड प्रविष्टियाँ",ta:"கிராம திறன் பதிவுகள்",te:"గ్రామ నైపుణ్య బోర్డు నమోదులు",bn:"গ্রাম দক্ষতা বোর্ডে এন্ট্রি",gu:"ગામ કુશળતા બોર્ડ નોંધણી",kn:"ಗ್ರಾಮ ಕುಶಲ ಬಾಲ್ಡಿನ ನಮೂದು",ml:"ഗ്രാമ കഴിവ് ബോർഡ് എൻട്രികൾ",mr:"गाव कौशल्य बोर्ड नोंदी",pa:"ਪਿੰਡ ਹੁਨਰ ਬੋਰਡ ਐਂਟਰੀਜ਼",or:"ଗାଁ ଦକ୍ଷତା ବୋର୍ଡ ପ୍ରବେଶ",as:"গাঁও দক্ষতা বোৰ্ডত নামভৰ্তি",ur:"گاؤں اسکل بورڈ اندراجات",kok:"गांव कौशल्य बोर्ड नोंदी"},
+  no_entry:{en:"No entries yet. Entries will appear after submission.",hi:"कोई प्रविष्टियाँ नहीं हैं। सबमिशन के बाद दिखाई देंगी।",ta:"இணைவுகள் இல்லை. பதிவு செய்த பிறகு காண்பிக்கப்படும்.",te:"ఎంట్రీలు లేవు. సమర్పించిన తర్వాత కనిపిస్తాయి.",bn:"এখনও কোন এন্ট্রি নেই। জমা দেওয়ার পরে এন্ট্রি প্রদর্শিত হবে।",gu:"હજી કોઈ એન્ટ્રી નથી. સબમિટ કર્યા પછી એન્ટ્રીઓ દેખાશે.",kn:"ಎಂಟ್ರಿಗಳಿಲ್ಲ. ಸಲ್ಲಿಸಿದ ನಂತರ ಕಾಣಿಸಿಕೊಳ್ಳುತ್ತವೆ.",ml:"എന്തെങ്കിലും എൻട്രിയില്ല. സമർപ്പിച്ച ശേഷം കാണും.",mr:"एण्ट्री नाहीत. सबमिट केल्यावर एण्ट्री दिसेल.",pa:"ਕੋਈ ਐਂਟਰੀ ਨਹੀਂ। ਭੇਜਣ ਤੋਂ ਬਾਅਦ ਐਂਟਰੀਆਂ ਆਉਣਗੀਆਂ.",or:"କୌଣସି ପ୍ରବେଶ ନାହିଁ। ଦାଖଲ କରିଲେ ପରେ ପ୍ରଦର୍ଶିତ ହେବ।",as:"এতিয়াও কোনো এনট্রি নাই। জমা দিয়াৰ পিছত দেখা যাব।",ur:"ابھی کوئی اندراج نہیں ہے۔ جمع کرانے کے بعد ظاہر ہوں گے۔",kok:"नोंद नाही. सबमिट नंतर दिसेल."},
+  username:{en:"Username",hi:"उपयोगकर्ता नाम",ta:"பயனர்பெயர்",te:"వినియోగదారు పేరు",bn:"ব্যবহারকারীর নাম",gu:"વપરાશકર્તા નામ",kn:"ಬಳಕೆದಾರ ಹೆಸರು",ml:"ഉപയോക്തൃ പേര്",mr:"वापरकर्ता नाव",pa:"ਉਪਭੋਗਤਾ ਨਾਮ",or:"ବ୍ୟବହାରକାରୀ ନାମ",as:"ব্যৱাৰকাৰীৰ নাম",ur:"صارف کا نام",kok:"वापरकर्ता नाव"},
+  userlang:{en:"Language",hi:"भाषा",ta:"மொழி",te:"భాష",bn:"ভাষা",gu:"ભાષા",kn:"ಭಾಷೆ",ml:"ഭാഷ",mr:"भाषा",pa:"ਭਾਸ਼ਾ",or:"ଭାଷା",as:"भाषा",ur:"زبان",kok:"भाषा"},
+  logout:{en:"Logout",hi:"लॉगआउट",ta:"வெளியேறு",te:"లాగౌట్",bn:"লগআউট",gu:"લૉગआઉટ",kn:"ಲಾಗ್ ಔಟ್",ml:"ലോഗ്ഔട്ട്",mr:"लॉगआउट",pa:"ਲੌਗ ਆਉਟ",or:"ଲଗ୍ ଅଉଟ୍",as:"লগ-আউট",ur:"لاگ آؤٹ",kok:"लॉगआउट"},
+  entry_offer:{en:"Skill Offered",hi:"कौशल दिया गया",ta:"திறமை வழங்கப்பட்டது",te:"నైపుణ్యం అందించబడింది",bn:"দক্ষতা প্রদান",gu:"કૌશલ્ય ઉમેર્યું",kn:"ಕೌಶಲ್ಯ ನೀಡಲಾಗಿದೆ",ml:"കൗശല്യത്തിന് ഓഫർ",mr:"कौशल्य दिले",pa:"ਕੌਸ਼ਲ ਦਿੱਤਾ",or:"ଦକ୍ଷତା ପ୍ରଦାନ",as:"দক্ষতা দিয়া হৈছে",ur:"مہارت فراہم کی گئی",kok:"कौशल्य दिले"},
+  entry_help:{en:"Help Needed",hi:"मदद चाहिए",ta:"உதவி தேவை",te:"సహాయం కావాలి",bn:"সাহায্য দরকার",gu:"મદદની જરૂર",kn:"ಸಹಾಯ ಬೇಕು",ml:"സഹായം വേണം",mr:"मदतीची गरज",pa:"ਮੱਦਦ ਚਾਹੀਦੀ",or:"ସହାଯ୍ୟ ଦରକାର",as:"সহায্য প্ৰয়োজন",ur:"مدد درکار ہے",kok:"मदतीची गरज"}
+};
+
+/* SKILLS (kept intact) */
+const SKILLS = [
+  {id:"Electrician",icon:"⚡️",color:"#ffd166",names:{en:"Electrician",hi:"इलेक्ट्रीशियन"}},
+  {id:"Fitter",icon:"🔩",color:"#6c8ae4",names:{en:"Fitter",hi:"फिटर"}},
+  {id:"Welder",icon:"🔥",color:"#e76f51",names:{en:"Welder",hi:"वेल्डर"}},
+  {id:"MechanicMotorVehicle",icon:"🚗",color:"#e09f3e",names:{en:"Mechanic (Motor Vehicle)",hi:"मेकैनिक (मोटर व्हीकल)"}},
+  {id:"Turner",icon:"🔧",color:"#8ecae6",names:{en:"Turner",hi:"टर्नर"}},
+  {id:"Machinist",icon:"🛠️",color:"#219ebc",names:{en:"Machinist",hi:"मशीनिस्ट"}},
+  {id:"Plumber",icon:"🚰",color:"#ffb703",names:{en:"Plumber",hi:"प्लंबर"}},
+  {id:"COPA",icon:"💻",color:"#023047",names:{en:"Computer Operator & Programming Assistant (COPA)",hi:"कंप्यूटर ऑपरेटर एंड प्रोग्रामिंग असिस्टेंट"}},
+  {id:"DraughtsmanCivil",icon:"📐",color:"#a2d2ff",names:{en:"Draughtsman (Civil)",hi:"ड्राफ्ट्समैन (सिविल)"}},
+  {id:"DraughtsmanMechanical",icon:"🏗️",color:"#b5179e",names:{en:"Draughtsman (Mechanical)",hi:"ड्राफ्ट्समैन (मैकेनिकल)"}},
+  {id:"ITESM",icon:"🖥️",color:"#f77f00",names:{en:"Information Tech & Electronics System Maintenance (ITESM)",hi:"आईटी एवं इलेक्ट्रॉनिक्स सिस्टम मेंटेनेंस"}},
+  {id:"RefrigerationAC",icon:"❄️",color:"#00b4d8",names:{en:"Refrigeration and Air Conditioning Mechanic",hi:"रेफ्रिजरेशन और एसी मैकेनिक"}},
+  {id:"PainterGeneral",icon:"🎨",color:"#ffd6a5",names:{en:"Painter (General)",hi:"पेंटर (जनरल)"}},
+  {id:"Carpenter",icon:"🪚",color:"#9d0208",names:{en:"Carpenter",hi:"कैरपेंटर"}},
+  {id:"Wireman",icon:"🔌",color:"#a9d6e5",names:{en:"Wireman",hi:"वायरमैन"}},
+  {id:"ToolDieMaker",icon:"🛠️",color:"#bc6c25",names:{en:"Tool & Die Maker",hi:"टूल एंड डाई मेकर"}},
+  {id:"StenographerEnglish",icon:"📝",color:"#d9ed92",names:{en:"Stenographer (English)",hi:"स्टेनोग्राफर (अंग्रेज़ी)"}},
+  {id:"StenographerHindi",icon:"📝",color:"#b5ead7",names:{en:"Stenographer (Hindi)",hi:"स्टेनोग्राफर (हिंदी)"}},
+  {id:"DressMaking",icon:"👗",color:"#cdb4db",names:{en:"Dress Making",hi:"ड्रेस मेकिंग"}}
+];
+
+let villagers = [];
+let currentUser = null;
+let currentLang = "en";
+
+function t(label){return TEXTS[label][currentLang]||TEXTS[label].en;}
+function setLang(l){currentLang=l;if(currentUser)currentUser.lang=l;render();}
+function langDropdown(id="lang"){return `<select class="lang-select" id=\"${id}\">${Object.entries(LANGS).map(([v,txt])=>`<option value=\"${v}\"${v===currentLang?' selected':''}>${txt}</option>`).join("")}</select>`;}
+function loginPage() {
+  document.getElementById("app").innerHTML = `
+    <div class="login-container fade">
+      <img src="https://cdn-icons-png.flaticon.com/512/167/167707.png" class="login-logo"/>
+      <div class="login-title">${t('login_title')}</div>
+      <div class="login-field"><input class="login-input" id="luser" placeholder="${t('login_user')}" /></div>
+      <div class="login-field"><input class="login-input" id="lpw" type="password" placeholder="${t('login_pass')}" /></div>
+      <div class="login-field">
+        <label for="lang" style="color:var(--accent-light);font-weight:600;">${t('login_lang')}</label>
+        ${langDropdown()}
+      </div>
+      <button class="login-btn" onclick="loginAction()">${t('login_btn')}</button>
+    </div>
+  `;
+  const el = document.getElementById('lang');
+  if(el) el.onchange = e=>setLang(e.target.value);
+}
+function loginAction() {
+  let u = document.getElementById("luser")?.value.trim() || '';
+  let p = document.getElementById("lpw")?.value || '';
+  currentUser = {username:u || 'guest', lang:currentLang};
+  render();
+}
+function appHeader() {
+  return `<div class="app-header-row"><div style="flex:1"></div>${langDropdown("applang")}</div>`;
+}
+function navbar(active){return `
+<div class="navbar">
+  <button class="nav-btn${active==='home'?' active':''}" onclick="go('home')">${t('home')}</button>
+  <button class="nav-btn${active==='board'?' active':''}" onclick="go('board')">${t('board')}</button>
+  <button class="nav-btn${active==='profile'?' active':''}" onclick="go('profile')">${t('profile')}</button>
+</div>`;}
+function homePage(){document.getElementById("app").innerHTML=`
+${appHeader()}
+<div class="fade">${navbar('home')}
+  <div class="welcome-title">${t('welcome')}</div>
+  <div class="choice-row">
+    <div class="choice-card fade">
+      <span class="choice-icon">🖥️</span>
+      <button class="choice-btn" onclick="go('regoffer')">${t('offer')}</button>
+    </div>
+    <div class="choice-card fade">
+      <span class="choice-icon">🛠️</span>
+      <button class="choice-btn" onclick="go('reghelp')">${t('help')}</button>
+    </div>
+  </div>
+</div>`;
+  const el = document.getElementById('applang');
+  if(el) el.onchange = e=>setLang(e.target.value);
+}
+function regForm(type){document.getElementById("app").innerHTML=`
+${appHeader()}
+<div class="fade">${navbar('')}
+  <div class="regform">
+    <h3>${t('entry_form')}</h3>
+    <input id="rname" placeholder="${t('name')}"/>
+    <input id="rcontact" placeholder="${t('contact')}"/>
+    <select id="rskill">
+      <option value="">${t('select_skill')}</option>
+      ${SKILLS.map(sk=>`<option value=\"${sk.id}\">${sk.icon} ${sk.names[currentLang]||sk.names['en']}</option>`).join('')}
+    </select>
+    <button class="regform-btn" onclick="saveVillager('${type}')">${t('submit')}</button>
+  </div>
+</div>`;
+  const el = document.getElementById('applang');
+  if(el) el.onchange = e=>setLang(e.target.value);
+}
+function saveVillager(type){
+  let name=document.getElementById("rname").value.trim();
+  let contact=document.getElementById("rcontact").value.trim();
+  let skill=document.getElementById("rskill").value;
+  if(!name||!contact||!skill){alert("Fill all fields!");return;}
+  villagers.push({name,skill,contact,type});
+  go('board');
+}
+function boardPage(){document.getElementById("app").innerHTML=`
+${appHeader()}
+<div class="fade">
+  ${navbar('board')}
+  <div class="card-board fade">
+    <div class="board-title">${t('board_title')}</div>
+    ${villagers.length===0?`<div class="no-entry">${t('no_entry')}</div>`:
+      villagers.map(v=>{
+        let sk=SKILLS.find(s=>s.id===v.skill);
+        let entryType = v.type==='regoffer' ? `<span class="entry-type entry-offer">${t('entry_offer')}</span>` : `<span class="entry-type entry-help">${t('entry_help')}</span>`;
+        return `<div class="skill-entry">
+          <span class="skill-icn" style="color:${sk?.color||'#222'}">${sk?.icon||"🧑‍💼"}</span>
+          <span class="board-skill" style="background:${sk?.color||"#5ae"}">${sk?.names[currentLang]||v.skill}</span>
+          <span style="font-weight:600;color:var(--text-primary);padding-right:9px;">${v.name}</span>
+          <span class="contact-info">${t('contact')}: ${v.contact}</span>
+          ${entryType}
+        </div>`;
+      }).join('')
+    }
+  </div>
+</div>`;
+  const el = document.getElementById('applang');
+  if(el) el.onchange = e=>setLang(e.target.value);
+}
+function profilePage(){document.getElementById("app").innerHTML=`
+${appHeader()}
+<div class="fade">
+  ${navbar('profile')}
+  <div class="profile-card">
+    <span style="font-size:2.5em;">👤</span><br>
+    <b>${t('username')}</b>: ${currentUser.username}<br>
+    <b>${t('userlang')}</b>: ${LANGS[currentLang]}
+    <div style="margin-top:13px;">
+      <button class="regform-btn" onclick="logout()">${t('logout')}</button>
+    </div>
+  </div>
+</div>`;
+  const el = document.getElementById('applang');
+  if(el) el.onchange = e=>setLang(e.target.value);
+}
+function go(page){
+  if(!currentUser) return loginPage();
+  if(page==="home")homePage();
+  else if(page==="reghelp"||page==="regoffer")regForm(page);
+  else if(page==="board")boardPage();
+  else if(page==="profile")profilePage();
+}
+function logout(){currentUser=null;render();}
+function render(){
+  if(!currentUser) return loginPage();
+  homePage();
+}
+
+/* -- Dark Mode logic (follows system preference, but allows manual override) -- */
+const darkToggle = document.getElementById('darkToggle');
+const prefersDarkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+function applyTheme(theme){
+  document.documentElement.setAttribute('data-theme', theme);
+  // update toggle icon for feedback
+  darkToggle.textContent = theme === 'dark' ? '🌙' : '🌓';
+}
+
+// load saved or system theme
+const saved = localStorage.getItem('theme'); 
+if(saved === 'dark' || saved === 'light'){
+  applyTheme(saved);
+} else {
+  applyTheme(prefersDarkMedia.matches ? 'dark' : 'light');
+}
+
+// listen to system preference changes (only if user hasn't manually chosen)
+let userSet = !!saved;
+prefersDarkMedia.addEventListener?.('change', e=>{
+  if(!userSet) applyTheme(e.matches ? 'dark' : 'light');
+});
+
+darkToggle.addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  localStorage.setItem('theme', next);
+  userSet = true;
+});
+
+/* expose to window for debugging */
+window.go=go;
+window.saveVillager=saveVillager;
+window.setLang=setLang;
+window.logout=logout;
+window.loginAction=loginAction;
+render();
+</script>
+</body>
+</html>
+
